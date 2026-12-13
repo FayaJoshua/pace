@@ -1,11 +1,11 @@
 
-const CACHE_NAME = "pace-v1.0.1";
+const CACHE_NAME = "pace-v1.0.7";
 
 const FILES = [
     "./",
     "./index.html",
-    "./style.css",
-    "./app.js",
+    "./style.css?v=1.0.7",
+    "./app.js?v=1.0.7",
     "./manifest.json",
     "./assets/icons/icon-180.png",
     "./assets/icons/icon-192.png",
@@ -16,7 +16,7 @@ const FILES = [
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(FILES))
+            .then(cache => cache.addAll(FILES.map(url => new Request(url, {cache: "reload"}))))
             .then(() => self.skipWaiting())
     );
 });
@@ -45,12 +45,12 @@ self.addEventListener("fetch", event => {
     event.respondWith(
         fetch(event.request)
             .catch(async () => {
-                const cached = await caches.match(event.request);
+                const cached = await caches.open(CACHE_NAME).then(cache => cache.match(event.request));
 
                 if (cached) return cached;
 
                 if (event.request.mode === "navigate") {
-                    return caches.match("./index.html");
+                    return caches.open(CACHE_NAME).then(cache => cache.match("./index.html"));
                 }
 
                 return Response.error();
