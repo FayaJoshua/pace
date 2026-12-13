@@ -1,11 +1,11 @@
 
-const CACHE_NAME = "pace-v1.0.7";
+const CACHE_NAME = "pace-v1.1.5";
 
 const FILES = [
     "./",
     "./index.html",
-    "./style.css?v=1.0.7",
-    "./app.js?v=1.0.7",
+    "./style.css?v=1.1.5",
+    "./app.js?v=1.1.5",
     "./manifest.json",
     "./assets/icons/icon-180.png",
     "./assets/icons/icon-192.png",

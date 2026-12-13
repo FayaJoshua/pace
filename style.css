@@ -26,3 +26,14 @@ html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}main{pad
 .swipe-row.open .swipe-delete,.swipe-row.dragging .swipe-delete{visibility:visible;opacity:1}
 .swipe-row.open .swipe-delete{pointer-events:auto}
 .swipe-row .task{border-radius:0}
+
+/* Compact, equal-width task editor controls */
+#taskForm .group :is(input[type="date"],input[type="time"],select){box-sizing:border-box;width:145px;max-width:52%;min-width:0;flex:0 1 145px;height:40px;font-size:16px;padding:7px 8px;}
+#taskForm .group input[type="date"],#taskForm .group input[type="time"]{-webkit-appearance:none;appearance:none;}
+#taskForm .group input::-webkit-date-and-time-value{text-align:left;}
+
+.google-connect{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.google-action{border:1px solid var(--line);border-radius:9px;color:var(--private);padding:10px}.google-action:disabled{opacity:.5}
+
+#taskForm .time-picker{display:flex;align-items:center;gap:4px;width:145px;max-width:52%;flex:0 1 145px;min-width:0} #taskForm .time-picker select{width:0;min-width:0;max-width:none;flex:1 1 0;height:40px;padding:5px 3px;text-align:center} #taskForm .time-picker select:disabled{opacity:.5}
+
+#endTimeRow[hidden]{display:none!important}.end-clock{display:block;font-size:11px;margin-top:3px}

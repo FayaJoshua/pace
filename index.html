@@ -19,8 +19,9 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 
     <link rel="icon" href="assets/icons/icon-192.png" />
-    <link rel="stylesheet" href="style.css?v=1.0.7" />
-    <script defer src="app.js?v=1.0.7"></script>
+    <link rel="stylesheet" href="style.css?v=1.1.5" />
+    <script async src="https://accounts.google.com/gsi/client"></script>
+    <script defer src="app.js?v=1.1.5"></script>
   </head>
   <body>
     <main id="screen"></main>
@@ -53,7 +54,7 @@
         <section class="group">
           <label>Datum <input type="date" name="date" /></label
           ><button type="button" id="clearDate">Geen datum</button
-          ><label>Tijd <input type="time" name="time" /></label
+          ><label>Begintijd <span class="time-picker"><select id="timeHour" aria-label="Uur"><option value="">—</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option></select><span>:</span><select id="timeMinute" aria-label="Minuten"><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select></span><input type="hidden" name="time" /></label>><label id="endTimeRow" hidden>Eindtijd <span class="time-picker"><select id="endHour" aria-label="Einduur"><option value="">—</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option></select><span>:</span><select id="endMinute" aria-label="Eindminuten"><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select></span><input type="hidden" name="endTime" /></label>
           ><label
             >Herinnering
             <select name="reminder">
@@ -75,7 +76,7 @@
               <option>Jaarlijks</option>
             </select></label
           ><label>Google Agenda <input type="checkbox" name="sync" /></label
-          ><small>Synchronisatie volgt in fase 6.</small>
+          ><small>Google-synchronisatie van taken volgt na de koppelingstest.</small>
         </section>
         <button class="primary" type="submit">Taak opslaan</button
         ><button type="button" id="remove" class="danger">
